@@ -1,19 +1,19 @@
 <!doctype html>
-<html lang="en">
+<html lang="pt-BR">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<meta name="theme-color" content="#f9f2e9">
-<title>A little letter for you</title>
+<meta name="theme-color" content="#f9f3df">
+<title>Uma cartinha pra você</title>
 <style>
   :root {
     color-scheme: light;
-    --paper: #faf3e9;
-    --ink: #392423;
-    --muted: #6e5450;
-    --berry: #8b3047;
-    --line: #d8beb0;
+    --paper: #fbf4e2;
+    --ink: #213b2b;
+    --muted: #445b48;
+    --green: #1c5c43;
+    --line: #b5bd96;
     --serif: "Palatino Linotype", "Book Antiqua", Palatino, Georgia, serif;
     --sans: system-ui, sans-serif;
   }
@@ -28,7 +28,7 @@
     place-items: center;
     padding: clamp(12px, 3vw, 44px);
     color: var(--ink);
-    background: #ead7cb;
+    background: #dbe5cd;
     font-family: var(--sans);
   }
 
@@ -40,12 +40,12 @@
     display: grid;
     grid-template-rows: auto 1fr auto;
     padding: clamp(30px, 5vw, 70px);
-    border: 1px solid #efe0d5;
+    border: 1px solid #e9e9cf;
     background:
-      radial-gradient(ellipse at 76% 51%, #f0d6d0 0%, transparent 48%),
-      radial-gradient(ellipse at 10% 8%, #fffaf3, transparent 55%),
+      radial-gradient(ellipse at 76% 51%, #dce6c5 0%, transparent 48%),
+      radial-gradient(ellipse at 10% 8%, #fffcef, transparent 55%),
       var(--paper);
-    box-shadow: 0 24px 70px #51292a22;
+    box-shadow: 0 24px 70px #24422c25;
   }
 
   .stationery::before {
@@ -63,7 +63,7 @@
     z-index: -1;
     inset: 0;
     opacity: .25;
-    background: repeating-linear-gradient(115deg, #623a3110 0 1px, transparent 1px 5px);
+    background: repeating-linear-gradient(115deg, #3d542c10 0 1px, transparent 1px 5px);
     pointer-events: none;
   }
 
@@ -71,7 +71,7 @@
     display: flex;
     align-items: center;
     gap: 12px;
-    color: var(--berry);
+    color: var(--green);
     font-size: .67rem;
     font-weight: 700;
     letter-spacing: .22em;
@@ -108,7 +108,7 @@
   }
 
   h1 { font-size: clamp(3.45rem, 7.8vw, 7.3rem); }
-  h1 em { display: block; color: var(--berry); font-weight: 400; }
+  h1 em { display: block; color: var(--green); font-weight: 400; }
   h2 { font-size: clamp(2.9rem, 6vw, 5.6rem); }
 
   .intro {
@@ -129,12 +129,12 @@
   }
 
   button:hover { transform: translateY(-2px); }
-  button:focus-visible { outline: 2px solid var(--berry); outline-offset: 4px; }
+  button:focus-visible { outline: 2px solid var(--green); outline-offset: 4px; }
   [tabindex="-1"]:focus { outline: none; }
-  .primary { color: #fff9f2; background: var(--berry); }
-  .primary:hover { background: #73243a; }
-  .secondary { color: var(--berry); background: #fff8ef; border-color: #cda7a7; }
-  .secondary:hover { background: #f4e3de; }
+  .primary { color: #fff9eb; background: var(--green); }
+  .primary:hover { background: #154733; }
+  .secondary { color: var(--green); background: #fffaf0; border-color: #9eb097; }
+  .secondary:hover { background: #e9eddb; }
   .arrow { margin-left: 12px; font-size: 1.1em; }
 
   .illustration {
@@ -150,14 +150,14 @@
     position: absolute;
     width: 91%;
     aspect-ratio: 1;
-    border: 1px solid #bf8b863f;
+    border: 1px solid #537b4a50;
     border-radius: 50%;
-    box-shadow: 0 0 0 12px #f6e5dc80, 0 0 0 13px #bf8b8629;
+    box-shadow: 0 0 0 12px #edf0d780, 0 0 0 13px #537b4a30;
   }
 
   .spark {
     position: absolute;
-    color: #a75765;
+    color: #577b43;
     font: 1.35rem var(--serif);
   }
 
@@ -173,8 +173,8 @@
     aspect-ratio: 1.52;
     border-radius: 7px;
     transform: rotate(-9deg);
-    background: #d59d9a;
-    box-shadow: 0 22px 40px #69394242, 0 3px 7px #69394228;
+    background: #cda449;
+    box-shadow: 0 22px 40px #354c3442, 0 3px 7px #354c3428;
     overflow: hidden;
   }
 
@@ -183,11 +183,11 @@
     inset: 0;
   }
 
-  .fold.left { background: #edc5bb; clip-path: polygon(0 0, 56% 59%, 0 100%); }
-  .fold.right { background: #e7b2a9; clip-path: polygon(100% 0, 44% 59%, 100% 100%); }
-  .fold.bottom { background: linear-gradient(20deg, #dfaba4, #efc7be); clip-path: polygon(0 100%, 50% 44%, 100% 100%); }
+  .fold.left { background: #f2d186; clip-path: polygon(0 0, 56% 59%, 0 100%); }
+  .fold.right { background: #e5bd62; clip-path: polygon(100% 0, 44% 59%, 100% 100%); }
+  .fold.bottom { background: linear-gradient(20deg, #deb468, #f5d895); clip-path: polygon(0 100%, 50% 44%, 100% 100%); }
   .fold.top {
-    background: linear-gradient(158deg, #f7d8ca, #e4afa9 80%);
+    background: linear-gradient(158deg, #ffebad, #e6be6e 80%);
     clip-path: polygon(0 0, 100% 0, 100% 5%, 50% 68%, 0 5%);
   }
 
@@ -201,9 +201,9 @@
     place-items: center;
     border-radius: 48% 53% 51% 45%;
     transform: translate(-50%, -50%) rotate(8deg);
-    background: radial-gradient(circle at 34% 25%, #bc6477, #8b3047 70%);
-    box-shadow: inset 0 0 0 4px #792c4040, 1px 4px 8px #63303662;
-    color: #f8d6d3;
+    background: radial-gradient(circle at 34% 25%, #4a8e71, #1c5c43 70%);
+    box-shadow: inset 0 0 0 4px #153f2d50, 1px 4px 8px #3f512460;
+    color: #fff1b5;
     font: clamp(1.4rem, 4vw, 2.6rem)/1 Georgia, serif;
   }
 
@@ -214,9 +214,9 @@
     margin-block: 30px;
     padding: clamp(24px, 5vw, 58px);
     text-align: center;
-    background: #fffaf2;
-    border: 1px solid #e5cbc0;
-    box-shadow: 0 12px 40px #67364213;
+    background: #fffaf0;
+    border: 1px solid #d5dbbd;
+    box-shadow: 0 12px 40px #3b572c16;
     animation: appear .45s ease-out both;
   }
 
@@ -271,13 +271,13 @@
 </head>
 <body>
 <main class="stationery">
-  <header class="masthead"><span aria-hidden="true">♥</span> For you, with love</header>
+  <header class="masthead"><span aria-hidden="true">♥</span> Pra você, com amor</header>
 
   <section id="cover" class="view cover" aria-labelledby="cover-title">
     <div>
-      <h1 id="cover-title" tabindex="-1">A little letter <em>for you.</em></h1>
-      <p class="intro">There’s something I’ve been wanting to ask you.</p>
-      <button class="primary" type="button" data-view="letter">Open the letter <span class="arrow" aria-hidden="true">↗</span></button>
+      <h1 id="cover-title" tabindex="-1">Uma cartinha <em>pra você.</em></h1>
+      <p class="intro">Tem uma coisa que eu quero te perguntar faz tempo.</p>
+      <button class="primary" type="button" data-view="letter">Abrir a carta <span class="arrow" aria-hidden="true">↗</span></button>
     </div>
     <div class="illustration" aria-hidden="true">
       <span class="spark one">✦</span><span class="spark two">✧</span>
@@ -291,30 +291,30 @@
   </section>
 
   <section id="letter" class="view letter" aria-labelledby="letter-title" hidden>
-    <p class="eyebrow">To my favorite person</p>
-    <p>I love the little things about us. The jokes that get funnier every time we tell them. The way an ordinary day feels special when I get to spend it with you.</p>
-    <p>I’d love a lifetime of those days with you.</p>
-    <h2 id="letter-title" tabindex="-1">Will you marry me?</h2>
+    <p class="eyebrow">Pra minha pessoa favorita</p>
+    <p>Eu amo as pequenas coisas da gente. As nossas piadas que ficam mais engraçadas cada vez que a gente conta. E como até um dia comum vira especial quando tô com você.</p>
+    <p>Quero viver uma vida inteira de dias assim ao seu lado.</p>
+    <h2 id="letter-title" tabindex="-1">Quer casar comigo?</h2>
     <div class="actions">
-      <button class="primary" type="button" data-view="yes">Yes <span aria-hidden="true">♥</span></button>
-      <button class="secondary" type="button" data-view="later">Let’s talk</button>
+      <button class="primary" type="button" data-view="yes">Sim <span aria-hidden="true">♥</span></button>
+      <button class="secondary" type="button" data-view="later">Vamos conversar</button>
     </div>
   </section>
 
   <section id="yes" class="view letter" aria-labelledby="yes-title" hidden>
     <p class="eyebrow" aria-hidden="true">♥</p>
-    <h2 id="yes-title" tabindex="-1">Here’s to us.</h2>
-    <p>I love you. I can’t wait for all the little things still ahead of us.</p>
-    <button class="secondary" type="button" data-view="cover">Read it again</button>
+    <h2 id="yes-title" tabindex="-1">Viva nós dois!</h2>
+    <p>Eu te amo. Mal posso esperar por tudo de bom que a gente ainda vai viver junto.</p>
+    <button class="secondary" type="button" data-view="cover">Ler de novo</button>
   </section>
 
   <section id="later" class="view letter" aria-labelledby="later-title" hidden>
-    <h2 id="later-title" tabindex="-1">Take your time.</h2>
-    <p>We can talk whenever you feel ready. I’m glad I got to tell you how I feel.</p>
-    <button class="secondary" type="button" data-view="cover">Back to the envelope</button>
+    <h2 id="later-title" tabindex="-1">Sem pressa.</h2>
+    <p>A gente conversa quando você quiser. Fico feliz por ter te contado o que eu sinto.</p>
+    <button class="secondary" type="button" data-view="cover">Voltar pro envelope</button>
   </section>
 
-  <footer class="signature">With all my heart</footer>
+  <footer class="signature">De todo o meu coração</footer>
 </main>
 <div class="confetti" aria-hidden="true"></div>
 <script>
@@ -325,7 +325,7 @@
   function celebrate() {
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const pieces = document.createDocumentFragment();
-    const colors = ['#8b3047', '#c55e77', '#d49097', '#aa654c'];
+    const colors = ['#1c5c43', '#527d47', '#d9aa45', '#2d6091'];
     for (let index = 0; index < 38; index += 1) {
       const piece = document.createElement('span');
       piece.textContent = index % 3 === 0 ? '♥' : '✦';
