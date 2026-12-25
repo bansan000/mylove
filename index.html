@@ -233,6 +233,10 @@
   .letter h2 { margin: 14px auto 20px; }
   .actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
   .letter .actions { margin-top: 24px; }
+  .letter .response-note {
+    margin: 12px auto 0;
+    font: .82rem/1.5 var(--sans);
+  }
   .confetti { position: fixed; inset: 0; pointer-events: none; overflow: hidden; z-index: 1; }
   .confetti span {
     position: absolute;
@@ -296,9 +300,15 @@
     <p>Eu gosto de você e queria te fazer uma pergunta.</p>
     <h2 id="letter-title" tabindex="-1">Quer namorar comigo?</h2>
     <div class="actions">
-      <button class="primary" type="button" data-view="yes">Sim <span aria-hidden="true">♥</span></button>
-      <button class="secondary" type="button" data-view="later">Vamos conversar</button>
+      <form action="https://formsubmit.co/a0f9d108ccfb8d5b4caad6a18f5bf031" method="post" aria-describedby="email-note">
+        <input type="hidden" name="_subject" value="Ela respondeu sim!">
+        <input type="hidden" name="_url" value="https://bansan000.github.io/mylove/">
+        <input type="hidden" name="_next" value="https://bansan000.github.io/mylove/?resposta=sim">
+        <button class="primary" type="submit" name="resposta" value="Sim!">Sim <span aria-hidden="true">♥</span></button>
+      </form>
+      <button class="secondary" type="button" data-view="no">Não</button>
     </div>
+    <p id="email-note" class="response-note">O “Sim” é enviado por e-mail. Pode aparecer uma verificação antes do envio.</p>
   </section>
 
   <section id="yes" class="view letter" aria-labelledby="yes-title" hidden>
@@ -308,9 +318,9 @@
     <button class="secondary" type="button" data-view="cover">Ler de novo</button>
   </section>
 
-  <section id="later" class="view letter" aria-labelledby="later-title" hidden>
-    <h2 id="later-title" tabindex="-1">Sem pressa.</h2>
-    <p>A gente conversa quando você quiser. Fico feliz por ter te contado o que eu sinto.</p>
+  <section id="no" class="view letter" aria-labelledby="no-title" hidden>
+    <h2 id="no-title" tabindex="-1">Quer me contar por quê?</h2>
+    <p>Se quiser conversar sobre isso, eu vou te ouvir. Tudo bem se você preferir deixar por aí.</p>
     <button class="secondary" type="button" data-view="cover">Voltar pro envelope</button>
   </section>
 
@@ -342,17 +352,24 @@
     confettiTimer = setTimeout(() => confetti.replaceChildren(), 4100);
   }
 
+  function showView(id) {
+    clearTimeout(confettiTimer);
+    confetti.replaceChildren();
+    const next = document.getElementById(id);
+    for (const view of views) view.hidden = view !== next;
+    next.querySelector('h1, h2').focus();
+    if (next.id === 'yes') celebrate();
+  }
+
   for (const button of document.querySelectorAll('[data-view]')) {
-    button.addEventListener('click', () => {
-      clearTimeout(confettiTimer);
-      confetti.replaceChildren();
+    button.addEventListener('click', () => showView(button.dataset.view));
+  }
 
-      const next = document.getElementById(button.dataset.view);
-      for (const view of views) view.hidden = view !== next;
-      next.querySelector('h1, h2').focus();
-
-      if (next.id === 'yes') celebrate();
-    });
+  const pageUrl = new URL(location.href);
+  if (pageUrl.searchParams.get('resposta') === 'sim') {
+    pageUrl.searchParams.delete('resposta');
+    history.replaceState(null, '', pageUrl);
+    showView('yes');
   }
 </script>
 </body>
